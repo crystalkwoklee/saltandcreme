@@ -5,7 +5,23 @@
     "note": "Seven layers, caramelized honey",
     "flavor_color": "#F8E070",
     "card_width": 320,
-    "image": "images/cake-01.svg",
+    "image": "images/honeycake-full.png",
+    "parts": [
+      "images/honeycake-1.png",
+      "images/honeycake-2.png",
+      "images/honeycake-3.png",
+      "images/honeycake-4.png",
+      "images/honeycake-5.png",
+      "images/honeycake-6.png",
+      "images/honeycake-7.png",
+      "images/honeycake-8.png",
+      "images/honeycake-9.png",
+      "images/honeycake-10.png",
+      "images/honeycake-11.png",
+      "images/honeycake-12.png",
+      "images/honeycake-13.png",
+      "images/honeycake-14.png"
+    ],
     "description": "Seven handmade layers with our signature honey cream, caramelized and fragrant, soft in the middle.",
     "price_note": "From $65"
   },
@@ -129,5 +145,20 @@
     ],
     "description": "A burnt basque with roasted hojicha folded through, finished with a soft cream top. Toasty, nutty, gently bitter.",
     "price_note": "From $65"
+  },
+  {
+    "id": "cake-12",
+    "name": "Strawberry Basque",
+    "note": "Almost a pound of strawberries",
+    "flavor_color": "#E8B4B8",
+    "card_width": 280,
+    "image": "images/strawberry-basque-full.png",
+    "parts": [
+      "images/strawberry-basque-1.png",
+      "images/strawberry-basque-2.png",
+      "images/strawberry-basque-3.png"
+    ],
+    "description": "A burnt basque made with almost a pound of strawberries, finished with a soft cream top. Sweet, creamy, a little tart.",
+    "price_note": "From $70 (6 in) · $100 (8 in)"
   }
 ]
