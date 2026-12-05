@@ -27,11 +27,16 @@
   },
   {
     "id": "cake-02",
-    "name": "Basque Cheesecake",
+    "name": "Vanilla Bean Basque",
     "note": "Scorched top, custardy, melty center",
     "flavor_color": "#E8C8A0",
     "card_width": 260,
-    "image": "images/cake-02.svg",
+    "image": "images/vanilla-basque-full.png",
+    "parts": [
+      "images/vanilla-basque-1.png",
+      "images/vanilla-basque-2.png",
+      "images/vanilla-basque-3.png"
+    ],
     "description": "Intentionally burnt for the nutty flavor, impossibly creamy and smooth, no apology.",
     "price_note": "From $60"
   },
@@ -41,7 +46,17 @@
     "note": "Light, floral, fruity",
     "flavor_color": "#F2C8D4",
     "card_width": 280,
-    "image": "images/cake-03.svg",
+    "image": "images/sakura-lychee-chiffon-full.png",
+    "parts": [
+      "images/sakura-lychee-chiffon-1.png",
+      "images/sakura-lychee-chiffon-2.png",
+      "images/sakura-lychee-chiffon-3.png",
+      "images/sakura-lychee-chiffon-4.png",
+      "images/sakura-lychee-chiffon-5.png",
+      "images/sakura-lychee-chiffon-6.png",
+      "images/sakura-lychee-chiffon-7.png",
+      "images/sakura-lychee-chiffon-8.png"
+    ],
     "description": "A barely-there floral note in a cloud-light chiffon. Subtler than you expect.",
     "price_note": "From $65"
   },
