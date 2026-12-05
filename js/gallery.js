@@ -156,10 +156,11 @@
         // ── Multi-part stacked build animation ──
         // Each PNG part falls and lands on the plate in sequence.
         // Parts are stacked via CSS grid (grid-row/col: 1) so they overlay exactly.
-        // Timing: parts start up to 900ms apart; cakes with many layers start
-        // them closer together so the whole build still lands within ~3s.
+        // Timing: each drop takes 900ms and parts start up to 550ms apart, so
+        // 3-part basques land in ~2s. Cakes with many layers start them
+        // closer together so the whole build still lands within ~3s.
         const n = cake.parts.length;
-        const gap = n > 1 ? Math.min(900, 2100 / (n - 1)) : 0;
+        const gap = n > 1 ? Math.min(550, 2100 / (n - 1)) : 0;
         plateCakeEl.style.opacity = '1';
         plateCakeEl.classList.add('has-parts');
         plateCakeImg.style.display = 'none';

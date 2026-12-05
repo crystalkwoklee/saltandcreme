@@ -33,6 +33,20 @@
           "serves": "Serves 12–16",
           "description": "The statement honey cake. Signature honey cream, edges caramelized past the line.",
           "timeline": "1 week notice; notice given in less time incurs fees"
+        },
+        {
+          "shape": "Round · 6 inch — strawberry basque",
+          "price": "From $70",
+          "serves": "Serves 4-6",
+          "description": "Burnt basque made with almost a pound of strawberries, finished with a soft cream top.",
+          "timeline": "1 week notice; notice given in less time incurs fees"
+        },
+        {
+          "shape": "Round · 8 inch — strawberry basque",
+          "price": "From $100",
+          "serves": "Serves 12–16",
+          "description": "The same strawberry basque, sized for a larger celebration.",
+          "timeline": "1 week notice; notice given in less time incurs fees"
         }
       ]
     },
