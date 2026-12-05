@@ -1,3 +1,7 @@
 .claude/
 PLAN.md
 supabase-setup.sql
+
+# AI assistant skills (not site content)
+.agents/
+skills-lock.json
