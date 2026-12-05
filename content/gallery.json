@@ -93,5 +93,41 @@
     ],
     "description": "A scorched basque built on a caramelized Lotus Biscoff crust, with Biscoff cream swirled through. Rich, spiced, and impossible to put down.",
     "price_note": "From $65"
+  },
+  {
+    "id": "cake-10",
+    "name": "Earl Grey Lavender Blueberry Chiffon",
+    "note": "Lavender cream, blueberry compote",
+    "flavor_color": "#D9BEDD",
+    "card_width": 300,
+    "image": "images/earl-grey-blueberry-full.png",
+    "parts": [
+      "images/earl-grey-blueberry-1.png",
+      "images/earl-grey-blueberry-2.png",
+      "images/earl-grey-blueberry-3.png",
+      "images/earl-grey-blueberry-4.png",
+      "images/earl-grey-blueberry-5.png",
+      "images/earl-grey-blueberry-6.png",
+      "images/earl-grey-blueberry-7.png",
+      "images/earl-grey-blueberry-8.png",
+      "images/earl-grey-blueberry-9.png"
+    ],
+    "description": "Earl Grey chiffon layered with lavender cream and blueberry compote. Floral, fruity, and light.",
+    "price_note": "From $70"
+  },
+  {
+    "id": "cake-11",
+    "name": "Hojicha Basque",
+    "note": "Roasted green tea, cream top",
+    "flavor_color": "#B8957A",
+    "card_width": 280,
+    "image": "images/hojicha-basque-full.png",
+    "parts": [
+      "images/hojicha-basque-1.png",
+      "images/hojicha-basque-2.png",
+      "images/hojicha-basque-3.png"
+    ],
+    "description": "A burnt basque with roasted hojicha folded through, finished with a soft cream top. Toasty, nutty, gently bitter.",
+    "price_note": "From $65"
   }
 ]

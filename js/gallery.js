@@ -156,7 +156,10 @@
         // ── Multi-part stacked build animation ──
         // Each PNG part falls and lands on the plate in sequence.
         // Parts are stacked via CSS grid (grid-row/col: 1) so they overlay exactly.
-        // Timing: 0ms, 900ms, 1800ms → total ~2.7s (within 3s target)
+        // Timing: parts start up to 900ms apart; cakes with many layers start
+        // them closer together so the whole build still lands within ~3s.
+        const n = cake.parts.length;
+        const gap = n > 1 ? Math.min(900, 2100 / (n - 1)) : 0;
         plateCakeEl.style.opacity = '1';
         plateCakeEl.classList.add('has-parts');
         plateCakeImg.style.display = 'none';
@@ -167,7 +170,7 @@
           img.alt = i === cake.parts.length - 1 ? cake.name : '';
           img.className = 'plate-cake-part';
           plateCakeEl.appendChild(img);
-          partTimers.push(setTimeout(() => img.classList.add('is-dropping'), i * 900));
+          partTimers.push(setTimeout(() => img.classList.add('is-dropping'), i * gap));
         });
       } else {
         // ── Single-image animation (all existing cakes + reduced-motion fallback) ──
