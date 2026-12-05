@@ -1,3 +1,5 @@
+gsap.registerPlugin(ScrollTrigger);
+
 /* ─── Fetch JSON helper ─── */
 async function fetchJSON(url) {
   try {
@@ -38,4 +40,34 @@ function initReveal() {
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
-document.addEventListener('DOMContentLoaded', initReveal);
+/* ─── Mobile hamburger navigation ─── */
+function initMobileNav() {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav    = document.getElementById('main-nav');
+  if (!toggle || !nav) return;
+
+  function close() {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target) && !nav.contains(e.target)) close();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initMobileNav();
+});

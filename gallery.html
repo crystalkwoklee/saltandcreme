@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse Salt &amp; Crème's made-to-order cakes — chiffon, honey cake, basque, and more. Small batches from Mountlake Terrace, WA.">
+  <meta name="description" content="Browse Salt &amp; Crème's made-to-order cakes — chiffon, honey cake, basque cheesecake, and more. Small batches from Mountlake Terrace, WA.">
   <title>Gallery — Salt &amp; Crème</title>
   <meta property="og:site_name" content="Salt &amp; Crème">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Gallery — Salt &amp; Crème">
-  <meta property="og:description" content="Browse made-to-order cakes — chiffon, honey cake, basque, and more. Small batches from Mountlake Terrace, WA.">
+  <meta property="og:description" content="Browse made-to-order cakes — chiffon, honey cake, basque cheesecake, and more. Small batches from Mountlake Terrace, WA.">
   <meta property="og:url" content="https://saltandcreme.co/gallery.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://saltandcreme.co/gallery.html">
@@ -30,7 +30,12 @@
         <span class="seal" aria-hidden="true">S&amp;C</span>
         <span class="site-logo-text"><span class="logo-upright">salt&amp;</span><span class="logo-italic">crème</span></span>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="gallery.html" class="active" aria-current="page">Gallery</a>
         <a href="pricing.html">Pricing</a>
@@ -46,9 +51,9 @@
 
     <section class="section-sm gallery-hero">
       <div class="container">
-        <p class="text-eyebrow">The cakes</p>
+        <p class="text-eyebrow">Meet the classics and popular</p>
         <h1 class="text-title mt-sm">Gallery</h1>
-        <p class="mt-sm gallery-hero-sub">Made to order. Scroll to meet each one.</p>
+        <p class="mt-sm gallery-hero-sub">scroll to see each one.</p>
       </div>
     </section>
 
@@ -61,8 +66,6 @@
 
             <!-- Left: plate + cake stage -->
             <div class="plate-stage-col">
-              <p class="plate-counter text-eyebrow" id="plate-counter" aria-live="polite"></p>
-
               <div class="plate-stage" role="img" aria-labelledby="plate-info-name">
                 <!-- Static plate (stays still, cake hops onto it) -->
                 <div class="plate-dish" aria-hidden="true">
@@ -76,6 +79,14 @@
 
               <!-- Dot navigation -->
               <div class="plate-dots" id="plate-dots" aria-label="Gallery progress"></div>
+
+              <!-- Prev / Next — mobile carousel only (hidden on desktop via CSS) -->
+              <div class="plate-nav" id="plate-nav" aria-label="Navigate cakes">
+                <button class="plate-nav-btn" id="plate-prev" aria-label="Previous cake">&#8592;</button>
+                <button class="plate-nav-btn" id="plate-next" aria-label="Next cake">&#8594;</button>
+              </div>
+
+              <p class="plate-counter text-eyebrow" id="plate-counter" aria-live="polite"></p>
             </div>
 
             <!-- Right: info panel -->
@@ -84,7 +95,7 @@
               <h2 id="plate-info-name"></h2>
               <p class="plate-info-desc" id="plate-info-desc"></p>
               <p class="plate-info-price" id="plate-info-price"></p>
-              <a href="#gallery-all" class="btn btn-ghost" style="margin-top:2rem;align-self:flex-start;">Browse all ↓</a>
+              <a href="#gallery-all" class="btn btn-ghost" style="margin-top:2rem;align-self:flex-start;">browse all ↓</a>
             </div>
 
           </div>
@@ -138,6 +149,8 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/gallery.js"></script>
 </body>

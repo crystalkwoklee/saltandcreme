@@ -45,28 +45,68 @@
   let plateDots  = [];
   let currentIdx = -1;
   let hintDone   = false;
+  let partTimers = []; // pending setTimeout IDs for multi-part animations
+
+  function buildPlateDots(cakes, isMobile) {
+    if (!plateDotsWrap) return;
+    cakes.forEach((cake, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'plate-dot';
+      btn.setAttribute('aria-label', `View ${cake.name}`);
+      btn.addEventListener('click', () => {
+        if (window.matchMedia('(max-width: 768px)').matches) {
+          showPlate(i);
+        } else {
+          const sectionTop = plateSection.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: sectionTop + i * 0.75 * window.innerHeight, behavior: 'smooth' });
+        }
+      });
+      plateDotsWrap.appendChild(btn);
+      plateDots.push(btn);
+    });
+  }
 
   function initPlateGallery(cakes) {
     if (!plateSection) return;
 
-    // Set spacer height: each cake gets 75vh of scroll range
-    if (plateSpacer) plateSpacer.style.height = `calc(${cakes.length} * 75vh)`;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    buildPlateDots(cakes, isMobile);
 
-    // Build progress dots
-    if (plateDotsWrap) {
-      cakes.forEach((cake, i) => {
-        const btn = document.createElement('button');
-        btn.className = 'plate-dot';
-        btn.setAttribute('aria-label', `View ${cake.name}`);
-        btn.addEventListener('click', () => {
-          const sectionTop = plateSection.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({ top: sectionTop + i * 0.75 * window.innerHeight, behavior: 'smooth' });
-        });
-        plateDotsWrap.appendChild(btn);
-        plateDots.push(btn);
+    if (isMobile) {
+      // Mobile: tap / swipe carousel — no scroll dependency
+      if (plateSpacer) plateSpacer.style.display = 'none';
+      if (plateHint)   plateHint.classList.add('is-hidden');
+
+      showPlate(0);
+
+      const prevBtn = document.getElementById('plate-prev');
+      const nextBtn = document.getElementById('plate-next');
+
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        showPlate((currentIdx - 1 + cakes.length) % cakes.length);
       });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        showPlate((currentIdx + 1) % cakes.length);
+      });
+
+      let touchStartX = 0;
+      plateSection.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      plateSection.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) {
+          showPlate(diff > 0
+            ? (currentIdx + 1) % cakes.length
+            : (currentIdx - 1 + cakes.length) % cakes.length);
+        }
+      }, { passive: true });
+
+      return;
     }
 
+    // Desktop: scroll-driven sticky animation
+    if (plateSpacer) plateSpacer.style.height = `calc(${cakes.length} * 75vh)`;
     window.addEventListener('scroll', onPlateScroll, { passive: true });
     // Plate starts empty — first cake hops in when user scrolls to this section
   }
@@ -98,21 +138,48 @@
     currentIdx = idx;
     const cake = cakeData[idx];
 
+    // Cancel any pending part-drop timers from a previous multi-part cake
+    partTimers.forEach(t => clearTimeout(t));
+    partTimers = [];
+
     // Counter + dots
     if (plateCounter) plateCounter.textContent = `${idx + 1} / ${cakeData.length}`;
     plateDots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
 
-    // Cake jump animation
     if (plateCakeEl && plateCakeImg) {
-      plateCakeEl.classList.remove('is-jumping');
-      plateCakeEl.style.opacity = ''; // clear any inline override before reflow
-      void plateCakeEl.offsetWidth;  // force reflow so animation restarts
-      plateCakeImg.src = cake.image;
-      plateCakeImg.alt = cake.name;
-      if (!reduced()) {
-        plateCakeEl.classList.add('is-jumping');
+      // Tear down any previous multi-part state
+      plateCakeEl.querySelectorAll('.plate-cake-part').forEach(el => el.remove());
+      plateCakeEl.classList.remove('has-parts', 'is-jumping');
+      plateCakeImg.style.display = '';
+
+      if (cake.parts && cake.parts.length > 0 && !reduced()) {
+        // ── Multi-part stacked build animation ──
+        // Each PNG part falls and lands on the plate in sequence.
+        // Parts are stacked via CSS grid (grid-row/col: 1) so they overlay exactly.
+        // Timing: 0ms, 900ms, 1800ms → total ~2.7s (within 3s target)
+        plateCakeEl.style.opacity = '1';
+        plateCakeEl.classList.add('has-parts');
+        plateCakeImg.style.display = 'none';
+
+        cake.parts.forEach((src, i) => {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = i === cake.parts.length - 1 ? cake.name : '';
+          img.className = 'plate-cake-part';
+          plateCakeEl.appendChild(img);
+          partTimers.push(setTimeout(() => img.classList.add('is-dropping'), i * 900));
+        });
       } else {
-        plateCakeEl.style.opacity = '1'; // show immediately without animation
+        // ── Single-image animation (all existing cakes + reduced-motion fallback) ──
+        plateCakeEl.style.opacity = '';
+        void plateCakeEl.offsetWidth; // force reflow so animation restarts cleanly
+        plateCakeImg.src = cake.image;
+        plateCakeImg.alt = cake.name;
+        if (!reduced()) {
+          plateCakeEl.classList.add('is-jumping');
+        } else {
+          plateCakeEl.style.opacity = '1';
+        }
       }
     }
 
@@ -171,8 +238,8 @@
     activeCakeId = cake.id;
     savedScrollY = window.scrollY;
 
-    oImg.src           = cake.image;
-    oImg.alt           = cake.name;
+    oImg.src = cake.image;
+    oImg.alt = cake.name;
     oName.textContent  = cake.name;
     oNote.textContent  = cake.note;
     oDesc.textContent  = cake.description;
